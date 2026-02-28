@@ -1,0 +1,44 @@
+{
+  "class": "Warlock Level 5",
+  "hit_points": { "max_hp": 5 },
+  "features":
+    {
+      "add":
+        [
+          {
+            "name": "Thirsting Blade",
+            "description": "You gain the Extra Attack feature for your pact weapon only. With that feature, you can attack twice with the weapon instead of once when you take the Attack action on your turn.",
+          },
+          {
+            "name": "Investment of the Chain Master",
+            "description": "When you cast Find Familiar, you infuse the summoned familiar with a measure of your eldritch power, granting the creature the following benefits.\n\nAerial or Aquatic. The familiar gains either a Fly Speed or a Swim Speed (your choice) of 40 feet.\n\nQuick Attack. As a Bonus Action, you can command the familiar to take the Attack action.\n\nNecrotic or Radiant Damage. Whenever the familiar deals Bludgeoning, Piercing, or Slashing damage, you can make it deal Necrotic or Radiant damage instead.\n\nYour Save DC. If the familiar forces a creature to make a saving throw, it uses your spell save DC.\n\nResistance. When the familiar takes damage, you can take a Reaction to grant it Resistance against that damage.",
+          },
+          {
+            "name": "Eldritch Smite",
+            "description": "Once per turn when you hit a creature with your pact weapon, you can expend a Pact Magic spell slot to deal an extra 1d8 Force damage to the target, plus another 1d8 per level of the spell slot, and you can give the target the Prone condition if it is Huge or smaller.",
+          },
+        ],
+      "remove": ["Lucky"],
+    },
+  "bonus_actions":
+    {
+      "add":
+        [
+          {
+            "name": "Quick Attack",
+            "description": "As a Bonus Action, you can command the familiar to take the Attack action.",
+          },
+        ],
+    },
+  "reactions":
+    {
+      "add":
+        [
+          {
+            "name": "Resistance",
+            "description": "When the familiar takes damage, you can take a Reaction to grant it Resistance against that damage.",
+          },
+        ],
+    },
+  "spells": { "add": ["Fireball", "Stinking Cloud", "Counterspell", "Spirit Shroud"], "Remove": ["Hex"] },
+}

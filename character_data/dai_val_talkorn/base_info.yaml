@@ -1,0 +1,72 @@
+{
+  "name": "Dai Val Talkorn",
+  "background":
+    {
+      "name": "Vampire's Plaything",
+      "skills":
+        [
+          "Persuasion": { "proficient": true },
+          "Stealth": { "proficient": true },
+        ],
+      "tools_proficiency": ["Cook's Utensils"],
+      "other":
+        {
+          "add":
+            [
+              {
+                "name": "Decanting",
+                "description": "When you finish a Long Rest, you can create one Potion of Healing or an Antitoxin, as long as you have an empty vial or flask. These liquids evaporate when you finish another Long Rest.",
+              },
+              {
+                "name": "Vampiric Connection",
+                "description": "The DM determines the fate of your former vampire master. While you and your former vampire master are on the same plane of existence, the vampire can communicate with you telepathically, and you can choose to allow the vampire to perceive through your senses.",
+              },
+            ],
+        },
+      "bonus_actions":
+        {
+          "add":
+            [
+              {
+                "name": "Timely Retreat",
+                "description": "You can take a Bonus Action to take the Dash action or the Disengage action. You can use this benefit a number of times equal to your Proficiency Bonus, and you recover all expended uses when you finish a Long Rest.",
+              },
+            ],
+        },
+      "stats": { "CON": "+1", "CHA": "+2" },
+    },
+  "species":
+    {
+      "name": "Elf",
+      "speed": 30,
+      "features":
+        {
+          "add":
+            [
+              {
+                "name": "Darkvision",
+                "description": "You have Darkvision with a range of 60 feet.",
+              },
+              {
+                "name": "Fey Ancestry",
+                "description": "You have Advantage on saving throws you make to avoid or end the Charmed condition.",
+              },
+              {
+                "name": "Trance",
+                "description": "You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trance like meditation, during which you retain consciousness.",
+              },
+            ],
+        },
+      "skills": ["Perception": { "proficient": true }],
+      "languages": ["Common", "Elvish", "Common Sign Language"],
+      "spells":
+        [
+          {
+            "name": "Fey Ancestry",
+            "description": "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
+          },
+        ],
+    },
+  "abilities":
+    { "STR": 12, "DEX": 12, "CON": 15, "INT": 9, "WIS": 11, "CHA": 18 },
+}

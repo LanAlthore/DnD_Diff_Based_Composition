@@ -1,0 +1,72 @@
+{
+  "name": "Hellen Night Gift",
+  "background":
+    {
+      "skills":
+        [
+          "Survival": { "proficient": true },
+          "Medicine": { "proficient": true },
+        ],
+      "tools_proficiency": {"add": ["Poisoner's Kit"]},
+      "other":
+        {
+          "add":
+            [
+              {
+                "name": "Battle Medic",
+                "description": "If you have a Healer’s Kit, you can expend one use of it and tend to a creature within 5 feet of yourself as a Utilize action. That creature can expend one of its Hit Point Dice, and you then roll that die. The creature regains a number of Hit Points equal to the roll plus your Proficiency Bonus.",
+              },
+              {
+                "name": "Healing Rerolls",
+                "description": "Whenever you roll a die to determine the number of Hit Points you restore, you can reroll the die if it rolls a 1, and you must use the new roll.",
+              },
+            ],
+        },
+      "stats": {"add": {"CON": "+1", "WIS": "+2"}},
+    },
+  "species":
+    {
+      "speed": {"set": 30},
+      "features":
+        {
+          "add":
+            [
+              {
+                "name": "Darkvision",
+                "description": "You have Darkvision with a range of 60 feet.",
+              },
+              {
+                "name": "Fey Ancestry",
+                "description": "You have Advantage on saving throws you make to avoid or end the Charmed condition.",
+              },
+              {
+                "name": "Trance",
+                "description": "You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trance like meditation, during which you retain consciousness.",
+              },
+              {
+                "name": "Keen Senses",
+                "description": "You have proficiency with the Perception skill.",
+              },
+              {
+                "name": "Lorwyn, Shadowmoor Transition",
+                "description": "Durring the day you take on the Lorwyn aspect, and during the night you take on the Shadowmoor aspect. Each aspect grants you special abilities:\n\n- Lorwyn Aspect: You know the Thorn Whip cantrip. Whenever you finish a Long Rest, you can replace that cantrip with a different cantrip from the Druid spell list.\n\n- Shadowmoor Aspect: The range of your Darkvision increases to 120 feet. You also know the Starry Wisp cantrip.",
+              },
+            ],
+        },
+      "skills": ["Perception": { "proficient": true }],
+      "languages": {"add":["Common", "Elvish", "Goblin"]},
+  "spells":
+    {
+      "add":
+        [
+          "Guidance",
+          "Spare the Dying",
+          "Thorn Whip",
+          "Starry Wisp"
+        ],
+    },
+    },
+  "abilities": {
+    "set": { "STR": 12, "DEX": 15, "CON": 15, "INT": 13, "WIS": 16, "CHA": 14 },
+  }
+}

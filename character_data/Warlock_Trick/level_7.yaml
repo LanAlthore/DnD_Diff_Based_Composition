@@ -1,0 +1,15 @@
+{
+  "class": "Warlock Level 7",
+  "hit_points": { "max_hp": 7 },
+  "actions":
+    {
+      "add":
+        [
+          {
+            "name": "Free Cast Magic Initiate (Cleric)",
+            "description": "Cast Cure Wounds once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest.",
+          },
+        ],
+    },
+  "spells": { "add": ["Fire Shield", "Wall of Fire", "Guidance", "Thaumaturgy", "Cure Wounds", "Hypnotic Pattern"] },
+}

@@ -1,0 +1,44 @@
+{
+  "class": "Warlock Level 1",
+  "hit_points": { "max_hp": 8 },
+  "saving_throws":
+    { "WIS": { "proficient": true }, "CHA": { "proficient": true } },
+  "skills":
+    {
+      "Intimidation": { "proficient": true },
+      "History": { "proficient": true },
+    },
+  "weapons": ["Simple Weapons"],
+  "armor": ["Light"],
+  "features":
+    {
+      "add":
+        [
+          {
+            "name": "Pact of the Chain",
+            "description": "You learn the Find Familiar spell and can cast it as a Magic action without expending a spell slot.\n\nWhen you cast the spell, you choose one of the normal forms for your familiar or one of the following special forms: Imp, Pseudodragon, Quasit, Skeleton, Slaad Tadpole, Sphinx of Wonder, Sprite, or Venomous Snake.",
+          },
+        ],
+    },
+  "actions":
+    {
+      "add":
+        [
+          {
+            "name": "Pact of the Chain Attack",
+            "description": "When you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own with its Reaction.",
+          },
+        ],
+    },
+  "spells":
+    {
+      "add":
+        [
+          "Find Familiar",
+          "Friends",
+          "Create Bonfire",
+          "Armor of Agathys",
+          "Detect Magic",
+        ],
+    },
+}
