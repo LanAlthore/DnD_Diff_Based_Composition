@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "base_info.schema.json",
+  "title": "Character Base Info",
+  "description": "Schema for base_info.yaml — identity, background, species, and starting abilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Character display name."
+    },
+    "background": {
+      "$ref": "#/$defs/backgroundSection"
+    },
+    "species": {
+      "$ref": "#/$defs/speciesSection"
+    },
+    "abilities": {
+      "$ref": "#/$defs/abilitiesSection"
+    }
+  },
+  "$defs": {
+    "namedItem": {
+      "type": "object",
+      "required": ["name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "namedItemRemove": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" }
+      }
+    },
+    "namedItemListCommand": {
+      "description": "add / remove / set for lists of { name, description } objects.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "add": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/namedItem" }
+        },
+        "remove": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/namedItemRemove" },
+              { "type": "string" }
+            ]
+          }
+        },
+        "set": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/namedItem" }
+        }
+      }
+    },
+    "stringListCommand": {
+      "description": "add / remove / set for lists of strings.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "add": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "remove": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "set": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "skillEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proficient": { "type": "boolean" }
+      }
+    },
+    "skillMap": {
+      "description": "Map of skill name → { proficient }.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/skillEntry" }
+    },
+    "skillMapCommand": {
+      "description": "add / remove / set for skill maps (skill name → { proficient }).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "add": { "$ref": "#/$defs/skillMap" },
+        "remove": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Skill names to remove."
+        },
+        "set": { "$ref": "#/$defs/skillMap" }
+      }
+    },
+    "statModifier": {
+      "description": "A stat modifier expressed as a string like '+1' or '+2'.",
+      "type": "string",
+      "pattern": "^[+-]?\\d+$"
+    },
+    "scalarIntCommand": {
+      "description": "set for a single integer value.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "set": { "type": "integer" }
+      },
+      "required": ["set"]
+    },
+    "abilityScoreMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "STR": { "type": "integer" },
+        "DEX": { "type": "integer" },
+        "CON": { "type": "integer" },
+        "INT": { "type": "integer" },
+        "WIS": { "type": "integer" },
+        "CHA": { "type": "integer" }
+      }
+    },
+    "abilitiesSection": {
+      "description": "Ability scores — use 'set' to assign base values, 'add' to apply bonuses.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "set": { "$ref": "#/$defs/abilityScoreMap" },
+        "add": { "$ref": "#/$defs/abilityScoreMap" }
+      }
+    },
+    "backgroundSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skills": { "$ref": "#/$defs/skillMapCommand" },
+        "tools_proficiency": { "$ref": "#/$defs/stringListCommand" },
+        "other": { "$ref": "#/$defs/namedItemListCommand" },
+        "abilities": {
+          "$ref": "#/$defs/abilitiesSection"
+        }
+      }
+    },
+    "speciesSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "speed": { "$ref": "#/$defs/scalarIntCommand" },
+        "features": { "$ref": "#/$defs/namedItemListCommand" },
+        "skills": { "$ref": "#/$defs/skillMapCommand" },
+        "languages": { "$ref": "#/$defs/stringListCommand" },
+        "tools_proficiency": { "$ref": "#/$defs/stringListCommand" },
+        "spells": { "$ref": "#/$defs/stringListCommand" }
+      }
+    }
+  }
+}

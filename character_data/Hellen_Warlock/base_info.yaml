@@ -1,0 +1,50 @@
+name: Hellen Night Gift (Warlock)
+abilities:
+  set:
+    STR: 9
+    DEX: 15
+    CON: 12
+    INT: 11
+    WIS: 12
+    CHA: 18
+background:
+  skills:
+    set:
+      Persuasion:
+        proficient: true
+      Deception:
+        proficient: true
+  tools_proficiency:
+    add:
+      - Playing Card Set
+  other:
+    add:
+      - name: Tireless Reveler
+        description: When an ally you can see within 60 feet of yourself expends Heroic Inspiration, you can gain Heroic Inspiration if you lack it. You can use this benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.
+  abilities:
+    add:
+      DEX: 1
+      CHA: 2
+species:
+  speed:
+    set: 30
+  features:
+    add:
+      - name: Resourceful
+        description: You have Advantage on saving throws you make to avoid or end the Charmed condition.1
+      - name: Encouraging Song
+        description: As you finish a Short or Long Rest, you can play a song on a Musical Instrument with which you have proficiency and give Heroic Inspiration to allies who hear the song. The number of allies you can affect in this way equals your Proficiency Bonus.
+  skills:
+    set:
+      Stealth:
+        proficient: true
+  tools_proficiency:
+    add:
+      - Lyre
+      - Flute
+      - Fiddle
+  languages:
+    add:
+      - Common
+      - Elvish
+      - Dwarvish
